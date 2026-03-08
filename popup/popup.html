@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Shmirat Eynaim</h1>
+
+    <div class="toggle-row">
+      <span class="label">Filter Active</span>
+      <label class="switch">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="stats-row">
+      <span id="stats">0 scanned, 0 hidden</span>
+    </div>
+
+    <div class="site-row">
+      <span class="domain" id="domain">&mdash;</span>
+      <button id="whitelist-btn" class="btn">Trust this site</button>
+    </div>
+
+    <div class="whitelist-section">
+      <h2>Trusted Sites</h2>
+      <ul id="whitelist-list" class="whitelist-list"></ul>
+      <p id="empty-msg" class="empty">No trusted sites.</p>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

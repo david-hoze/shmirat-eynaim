@@ -1,0 +1,16 @@
+/* Images start hidden until analyzed */
+.shmirat-eynaim-pending {
+  opacity: 0 !important;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Images confirmed safe fade in */
+.shmirat-eynaim-safe {
+  opacity: 1 !important;
+  transition: opacity 0.2s ease-in-out;
+}
+
+/* Images containing women are fully hidden */
+.shmirat-eynaim-blocked {
+  display: none !important;
+}
