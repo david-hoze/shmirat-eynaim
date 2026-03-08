@@ -74,8 +74,8 @@ async function analyzeImageData(imageDataUrl) {
   if (!modelsLoaded) {
     const loaded = await loadModels();
     if (!loaded) {
-      // Strict mode: if models can't load, hide the image
-      return { containsWomen: true, error: "models_not_loaded" };
+      // Models unavailable — show the image rather than block everything
+      return { containsWomen: false, error: "models_not_loaded" };
     }
   }
 
@@ -104,20 +104,15 @@ async function analyzeImageData(imageDataUrl) {
 
     // Run face detection + gender classification
     const detections = await faceapi
-      .detectAllFaces(canvas, new faceapi.TinyFaceDetectorOptions({ scoreThreshold: 0.3 }))
+      .detectAllFaces(canvas, new faceapi.TinyFaceDetectorOptions({ scoreThreshold: 0.5 }))
       .withAgeAndGender();
 
     let containsWomen = false;
 
     if (detections && detections.length > 0) {
       for (const det of detections) {
-        // Hide if any face is female, or if male confidence is below threshold
-        if (det.gender === "female") {
-          containsWomen = true;
-          break;
-        }
-        if (det.gender === "male" && det.genderProbability < 0.65) {
-          // Uncertain — strict mode: hide
+        // Only hide if confidently female (probability > 0.6)
+        if (det.gender === "female" && det.genderProbability > 0.6) {
           containsWomen = true;
           break;
         }
@@ -129,8 +124,8 @@ async function analyzeImageData(imageDataUrl) {
     return result;
   } catch (err) {
     console.error("[Shmirat Eynaim] Analysis error:", err);
-    // Strict mode: hide on error
-    return { containsWomen: true, error: err.message };
+    // Permissive: show image on error rather than blocking everything
+    return { containsWomen: false, error: err.message };
   }
 }
 

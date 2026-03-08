@@ -224,9 +224,8 @@
     // Convert to data URL
     const dataUrl = await imageToDataUrl(el, src);
     if (!dataUrl) {
-      // Strict mode: hide if we can't fetch the image
-      markBlocked(el);
-      urlCache.set(src, { containsWomen: true });
+      // Can't fetch image — show it rather than blocking
+      markSafe(el);
       scannedCount++;
       return;
     }
@@ -247,9 +246,8 @@
         markSafe(el);
       }
     } catch (err) {
-      // Strict mode: hide on error
-      markBlocked(el);
-      urlCache.set(src, { containsWomen: true });
+      // Analysis failed — show image rather than blocking
+      markSafe(el);
       scannedCount++;
     }
   }
@@ -267,8 +265,8 @@
     if (el.tagName === "IMG" && !el.complete) {
       el.addEventListener("load", () => handleLoadedImage(el), { once: true });
       el.addEventListener("error", () => {
-        // Strict mode: hide broken images
-        markBlocked(el);
+        // Broken image — show it (browser will show broken icon anyway)
+        markSafe(el);
         scannedCount++;
       }, { once: true });
       return;
